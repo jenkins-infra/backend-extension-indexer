@@ -38,7 +38,7 @@ node('linux-amd64') {
         sh 'cd dist && zip -r -1 -q ../extension-indexer.zip .'
         archiveArtifacts artifacts: 'extension-indexer.zip'
 
-        if (env.BRANCH_IS_PRIMARY && infra.isInfra()) {
+        if (env.BRANCH_IS_PRIMARY && infra.isInfraCiController()) {
             infra.publishReports(['extension-indexer.zip'])
         }
     }
